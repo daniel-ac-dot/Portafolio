@@ -1,0 +1,366 @@
+
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background-color: #03070e;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.12),
+            rgba(0, 0, 0, 0.18)
+        ),
+        url("./img/backgraund.png");
+
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+
+    background-color: #03070e;
+
+    overflow-x: hidden;
+}
+
+
+/* HEADER */
+
+.logo{
+    height: 300px;
+}
+
+
+.header {
+    width: 100%;
+    min-height: 190px;
+
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    padding: 100px 5%;
+
+    background: transparent;
+    position: relative;
+    z-index: 10;
+    justify-content: center;
+}
+
+/* FOTO DE PERFIL */
+
+.perfil {
+    width: 250px;
+    height: 250px;
+
+    object-fit: cover;
+    object-position: center;
+
+    box-shadow: 0 0 15px rgba(180, 0, 20, 0.35);
+}
+
+/* INFORMACIÓN */
+
+.info-perfil {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+}
+
+.info-perfil h1 {
+    color: #ffffff;
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.info-perfil h2 {
+    color: #717177;
+    font-size: 2.1rem;
+    font-weight: 600;
+}
+
+/* REDES SOCIALES */
+
+.redes {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.redes a {
+    color: #d0d0d0;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
+}
+
+.redes a:hover {
+    color: #022c53;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .header {
+        min-height: auto;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .perfil {
+        width: 95px;
+        height: 95px;
+    }
+
+    .info-perfil h1 {
+        font-size: 1.3rem;
+    }
+
+    .info-perfil h2 {
+        font-size: 0.85rem;
+    }
+
+    .redes {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .redes a {
+        font-size: 0.75rem;
+    }
+}
+
+.espacio{
+    height: 900px;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    justify-content: center;
+}
+
+.espacio h1 {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+/* Estado visible */
+.espacio h1.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.altura{
+    height: 400px;
+}
+
+.textcaja{
+    color: #ffffff;
+}
+
+.contenedor-principal {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    min-height: 100vh;
+}
+
+
+
+
+
+
+
+/* CONTENEDOR DE PROYECTOS */
+
+.proyectos-container {
+    width: 100%;
+    padding: 20px;
+}
+
+/* ALTURA DE LAS COLUMNAS */
+
+.altura {
+    height: 350px;
+}
+
+/* CONTENEDOR INDIVIDUAL */
+
+.proyecto-card {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* DIANA */
+
+.diana-trigger {
+    width: 170px;
+    height: 170px;
+
+    border: none;
+    background: transparent;
+    padding: 0;
+
+    cursor: crosshair;
+
+    transition: opacity 0.6s ease,
+                transform 0.6s ease;
+}
+
+.diana-trigger img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter: drop-shadow(0 0 12px rgba(201, 2, 2, 0.7));
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.proyecto-card:hover .diana-trigger {
+    opacity: 0;
+    transform: scale(1.5);
+}
+
+/* CARTEL DEL PROYECTO */
+
+.proyecto-info {
+    position: absolute;
+
+    width: 85%;
+    max-width: 350px;
+    padding: 25px;
+
+    background: rgba(5, 10, 20, 0.94);
+
+    border: 1px solid #060233;
+    box-shadow: 0 0 20px rgba(180, 0, 20, 0.3);
+
+    color: #ffffff;
+    text-align: center;
+
+    opacity: 0;
+    transform: scale(0.85);
+
+    pointer-events: none;
+
+    transition: opacity 0.5s ease,
+                transform 0.5s ease;
+}
+
+/* APARICIÓN DEL CARTEL */
+
+.proyecto-card:hover .proyecto-info,
+.proyecto-card.activo .proyecto-info {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* DESVANECER DIANA AL ACTIVAR */
+
+.proyecto-card.activo .diana-trigger {
+    opacity: 0;
+    transform: scale(1.5);
+    pointer-events: none;
+}
+
+/* TÍTULO */
+
+.proyecto-info h3 {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+/* DESCRIPCIÓN */
+
+.proyecto-info p {
+    font-size: 0.95rem;
+    color: #aeb4c0;
+    margin-bottom: 20px;
+}
+
+/* BOTÓN DEL PROYECTO */
+
+.proyecto-info a {
+    display: inline-block;
+
+    padding: 9px 15px;
+
+    background: #0e093b;
+    color: white;
+
+    text-decoration: none;
+
+    border: 1px solid #3d4a83;
+
+    transition: background 0.3s ease;
+}
+
+.proyecto-info a:hover {
+    background: #1d065c;
+}
+
+/* BOTÓN CERRAR */
+
+.cerrar-proyecto {
+    position: absolute;
+    top: 5px;
+    right: 12px;
+
+    border: none;
+    background: transparent;
+
+    color: white;
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .altura {
+        height: 300px;
+    }
+
+    .diana-trigger {
+        width: 145px;
+        height: 145px;
+    }
+
+    .proyecto-info {
+        width: 90%;
+        padding: 20px;
+    }
+}
+
+.icon{
+    height: 40px;
+    padding: 5px;
+}
